@@ -1,0 +1,33 @@
+//- forecast-card.pug (Card Grid)
+div(class="bg-white p-6 rounded-lg shadow-lg")
+  h2(class="text-2xl font-semibold text-center mb-6") 5-Day Forecast
+  
+  div(class="grid grid-cols-1 md:grid-cols-5 gap-4")
+    - var displayedDays = 0
+    - var lastDate = ""
+    
+    each item in forecast.list
+      - var date = item.dt_txt.split(' ')[0]
+      - var hour = parseInt(item.dt_txt.split(' ')[1].split(':')[0])
+      
+      // Take one forecast per day (around noon)
+      if date !== lastDate && hour >= 11 && hour <= 14 && displayedDays < 5
+        - lastDate = date
+        - displayedDays++
+        - var dayName = new Date(date).toLocaleDateString('en-US', { weekday: 'short' })
+        - var temp = Math.round(item.main.temp)
+        - var description = item.weather[0].description
+        - var icon = item.weather[0].icon
+        
+        div(class="text-center p-3 rounded-lg bg-gray-50 hover:shadow-md transition")
+          p(class="font-bold text-lg") #{dayName}
+          p(class="text-xs text-gray-500 mb-2") #{date}
+          
+          img(
+            src=`https://openweathermap.org/img/w/${icon}.png`
+            alt=description
+            class="w-12 h-12 mx-auto my-2"
+          )
+          
+          p(class="text-2xl font-bold") #{temp}°F
+          p(class="text-xs capitalize text-gray-600") #{description}

@@ -1,0 +1,43 @@
+doctype html
+html
+  head
+    title HTMX Weather
+    script(src="https://unpkg.com/htmx.org@1.9.10")
+    script(src="https://cdn.tailwindcss.com")
+    script.
+      console.log('HTMX version:', htmx.version);
+      console.log('HTMX is ready!');
+  body(class="bg-gray-100 flex flex-col items-center justify-center min-h-screen")
+
+    div(class="text-center")
+      h1(class="text-4xl font-bold mb-6") Weather Checker
+
+      div(class="flex gap-2 justify-center")
+        // HTMX Trigger
+        input#city-input(
+          type="text" 
+          name="city" 
+          placeholder="Enter city..." 
+          class="p-2 border rounded shadow-sm mb-2"
+        )
+        button(
+          hx-get="/weather" 
+          hx-include="#city-input"
+          hx-target="#current-weather"
+          hx-trigger="click"
+          class="bg-blue-500 text-white p-2 rounded"
+          onclick="setTimeout(function() { htmx.trigger('#forecast-btn', 'click'); }, 100)"
+        ) Get Complete Forecast
+
+        button#forecast-btn(
+          hx-get="/forecast"
+          hx-include="#city-input"
+          hx-target="#forecast"
+          style="display: none"
+        )
+
+    // Results Container
+    div#current-weather(class="mt-8 w-full max-w-md")
+
+    // Forecast Container
+    div#forecast(class="mt-8 w-full max-w-md")

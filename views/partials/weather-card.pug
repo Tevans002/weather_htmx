@@ -1,0 +1,42 @@
+div(class="bg-white p-6 rounded-lg shadow-lg text-center")
+  h2(class="text-2xl font-semibold") #{weather.name}, #{weather.sys.country}
+
+  div(class="flex items-center justify-center gap-4 my-4")
+    if weather.weather && weather.weather[0] && weather.weather[0].icon  
+      img(
+        src=`https://openweathermap.org/img/w/${weather.weather[0].icon}.png`
+        alt=weather.weather[0].description
+        class="w-16 h-16"
+      )
+    else
+      div(class="w-16 h-16 bg-gray-200 rounded-full")
+  p(class="text-5xl my-4") #{Math.round(weather.main.temp)}°F
+  p(class="capitalize text-gray-600") #{weather.weather[0].description}
+  div(class="flex justify-around mt-4")
+    span 💧 Humidity: #{weather.main.humidity}%
+    span 💨 Wind: #{weather.wind.speed} mph
+
+// Wind compass card
+if weather.wind && weather.wind.deg !== undefined
+  div(class="mt-4 p-3 bg-gray-50 rounded-lg")
+    div(class="flex items-center justify-center gap-4")
+      // Compass circle with arrow
+      div(class="relative w-16 h-16")
+        //Compass background
+        div(class="absolute inset-0 rounded-full border-2 border-gray-300")
+        // North label
+        div(class="absolute top-0 left-1/2 transform -translate-x-1/2 text-xs font-bold")
+
+        // Arrow that rotates based on wind directioin
+        div(
+          class="absolute inset-0 flex items-center justify-center"
+          style=`transform: rotate(${weather.wind.deg}deg);`
+        )
+          div(class="text-red-500 text-xl") ↓
+      
+      div(class="text-left")
+        p(class="font-semibold") Wind Information
+        p Direction: #{weather.wind.deg}° (#{getWindDirection(weather.wind.deg)})
+        p Speed: #{weather.wind.speed} mph
+        if weather.wind.gust
+          p Gusts: #{weather.wind.gust} mph
