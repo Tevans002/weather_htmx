@@ -20,7 +20,7 @@ html
           placeholder="Enter city..." 
           class="p-2 border rounded shadow-sm mb-2"
         )
-        button(
+        button#main-btn(
           hx-get="/weather" 
           hx-include="#city-input"
           hx-target="#current-weather"
@@ -41,3 +41,11 @@ html
 
     // Forecast Container
     div#forecast(class="mt-8 w-full max-w-md")
+
+    // Recent Searches
+    div#recent-searches(
+      hx-get="/recent-searches"
+      hx-trigger="load"
+      hx-swap="innerHTML"
+      class="mt-4"
+    )

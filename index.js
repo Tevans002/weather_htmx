@@ -4,6 +4,8 @@ const path = require('path');
 const app = express();
 require('dotenv').config();
 
+const { saveSearch } = require('./services/searchHistory');
+
 app.use(express.static('public'));
 app.set('view engine', 'pug');
 
@@ -39,6 +41,10 @@ app.get('/weather', async (req, res) => {
             country: response.data.sys?.country,
             fullSys: response.data.sys
         });
+
+        // 🔥 NEW: Save search to Firebase
+        await saveSearch(city, response.data);
+        console.log(`✅ Saved search for ${city}`);
 
         // Render only the partial 'weather-card' template
         res.render('partials/weather-card', { weather: response.data });
@@ -89,6 +95,14 @@ function getWindDirection(degrees) {
 
 // Make helper function available in all templates
 app.locals.getWindDirection = getWindDirection;
+
+
+// Endpoint to fetch recent searches
+app.get('/recent-searches', async (req, res) => {
+    const { getRecentSearches } = require('./services/searchHistory');
+    const searches = await getRecentSearches(5);
+    res.render('partials/recent-searches', { searches });
+});
 
 app.listen(3000, () => {
   console.log('✅ Server started on http://localhost:3000');

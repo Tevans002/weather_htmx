@@ -1,0 +1,17 @@
+div(class="bg-white p-4 rounded-lg shadow-lg mt-4")
+  h3(class="font-semibold text-lg mb-3 text-gray-700") Recent Searches
+  
+  if searches && searches.length > 0
+    ul(class="divide-y divide-gray-100")
+      each search in searches
+        li(class="py-2")
+          span(
+            class="font-medium text-blue-600 cursor-pointer hover:underline"
+            onclick=`
+              document.getElementById('city-input').value = '${search.city}';
+              document.getElementById('main-btn').click();
+            `
+          ) #{search.city}
+          span(class="text-gray-500 text-sm ml-2") #{Math.round(search.temperature)}°F
+  else
+    p(class="text-gray-400 text-sm text-center py-2") No searches yet
